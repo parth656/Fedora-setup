@@ -1,30 +1,34 @@
-# Fedora Setup
+# Fedora setup
 
-A repository for Fedora workstation setup notes or scripts. The exact scripts and supported Fedora releases should be verified from the repository files before running them.
+`fedora-setup.sh` is a generator. It asks for your GitHub user name, full name and email, then creates a new folder `~/<repo name>` (default `fedora-setup`) containing:
 
-## Before using this repository
+- `setup.sh`: a setup script for a Fedora 43 laptop used for AI and web development
+- `README.md`, an MIT `LICENSE`, `CONTRIBUTING.md` and `.gitignore`
 
-- Review each script before executing it.
-- Confirm the target Fedora version and whether root privileges are required.
-- Back up important configuration files before applying system changes.
-- Understand each package, repository, service, or kernel setting that a script modifies.
+It runs `git init` and makes one commit there, then prints the commands to push the folder to GitHub. It does not push anything itself.
 
-## Recommended workflow
+```bash
+bash fedora-setup.sh
+```
 
-1. Inspect the repository files and identify the main setup script.
-2. Read the script and its comments.
-3. Run non-destructive checks first.
-4. Apply changes in small steps and record any manual configuration.
-5. Reboot only when required and verify the resulting system state.
+## What the generated `setup.sh` does
 
-## Documentation checklist
+- `sudo dnf update`, then build tools, `zsh`, `btop`, `htop`, `tmux`, `ripgrep`, `bat` and similar command-line tools
+- VS Code, RPM Fusion, FFmpeg and codecs
+- Flatpak apps: VLC, GNOME Extensions, Discord, Obsidian, Bottles (and Notion Enhancer, which may fail)
+- Oh My Zsh and Miniconda, then a conda environment `ai` with Python AI libraries, Whisper and Streamlit
+- Node.js, npm and Next.js
+- Docker from Docker's own Fedora repository, and adds your user to the `docker` group
+- creates `~/Projects/` with a few folders
+- sets `vm.swappiness=10` in `/etc/sysctl.conf`, only if it is not already there
 
-For each setup script, document its purpose, supported versions, dependencies, commands, expected output, rollback procedure, and known risks.
+## Read this before running it
 
-## Security
+- The generated script uses `sudo` and changes system settings. Read it first. It does not touch SELinux or the firewall and does not delete files.
+- Two installs are not pinned: Oh My Zsh's installer is fetched from its `master` branch with `curl`, and Miniconda is the "latest" build.
+- Membership of the `docker` group is effectively root access on the machine.
+- The script and its text name Fedora 43. It has not been tested on other releases.
 
-Do not commit private SSH keys, access tokens, machine-specific secrets, or unredacted system logs. Avoid running remote scripts with elevated privileges unless their source has been reviewed.
+## Related
 
-## Status
-
-This README is a starting point pending verification of the repository's actual scripts and supported Fedora versions.
+The Unsloth Colab notebook that used to be in `studio/` now lives in the `my-unsloth` repository, with credit to Unsloth.
